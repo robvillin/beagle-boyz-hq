@@ -302,6 +302,29 @@
       footer { margin-top: 2.4rem; text-align: center; color: var(--ink-dim); font-size: 0.9rem; line-height: 1.6; }
       footer .fmark { display: block; width: min(15rem, 70%); margin: 0 auto 0.7rem; background: #000; border-radius: 6px; padding: 0.5rem 0.7rem 0.35rem; border: 1px solid #2c2c2c; }
       footer .fmark img { display: block; width: 100%; height: auto; }
+
+      /* ---------- Member accounts ---------- */
+      .acct-slot { display: inline-flex; gap: 0.45rem; align-items: center; margin-left: 0.6rem; }
+      .acct-btn { cursor: pointer; font-family: "Archivo Narrow", sans-serif; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.76rem; border-radius: 999px; padding: 0.38rem 0.85rem; border: 1px solid #8a6d1f; background: transparent; color: #d4af37; }
+      .acct-btn.solid { background: #d4af37; color: #14100a; border-color: #d4af37; }
+      .acct-name { font-family: "Archivo Narrow", sans-serif; font-size: 0.8rem; color: #f3ead2; letter-spacing: 0.04em; }
+      .acct-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 2.2rem 1rem; z-index: 60; }
+      .acct-overlay.open { display: flex; }
+      .acct-box { background: #171310; border: 1px solid #8a6d1f; border-radius: 12px; max-width: 26rem; width: 100%; padding: 1.5rem 1.4rem 1.6rem; color: #f3ead2; }
+      .acct-box h3 { margin: 0 0 0.3rem; font-size: 1.35rem; text-transform: uppercase; }
+      .acct-box .sub { color: #b8ab8d; font-size: 0.92rem; line-height: 1.5; margin: 0 0 1.1rem; }
+      .acct-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.1rem; }
+      .acct-tabs button { flex: 1; cursor: pointer; background: transparent; border: 1px solid #3a2f1d; color: #b8ab8d; border-radius: 8px; padding: 0.55rem; font-family: "Archivo Narrow", sans-serif; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; }
+      .acct-tabs button.on { color: #14100a; background: #d4af37; border-color: #d4af37; }
+      .acct-box label { display: block; font-family: "Archivo Narrow", sans-serif; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: #b8ab8d; margin: 0.8rem 0 0.3rem; }
+      .acct-box input { width: 100%; background: #0c0a08; border: 1px solid #3a2f1d; border-radius: 8px; color: #f3ead2; padding: 0.65rem 0.8rem; font-size: 1rem; }
+      .acct-box .go { width: 100%; margin-top: 1.1rem; cursor: pointer; background: #d4af37; color: #14100a; border: 1px solid #d4af37; border-radius: 8px; padding: 0.75rem; font-family: "Archivo Narrow", sans-serif; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.9rem; }
+      .acct-box .google { width: 100%; margin-top: 0.7rem; cursor: pointer; background: #f5efe0; color: #191410; border: 1px solid #f5efe0; border-radius: 8px; padding: 0.75rem; font-family: "Archivo Narrow", sans-serif; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.9rem; }
+      .acct-box .err { color: #ff9d8a; font-size: 0.9rem; min-height: 1.2em; margin: 0.7rem 0 0; line-height: 1.45; }
+      .acct-box .close { float: right; cursor: pointer; background: none; border: none; color: #b8ab8d; font-size: 1.3rem; line-height: 1; }
+      .acct-box .rowline { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid #2c2417; font-size: 0.95rem; }
+      .acct-box .rowline span:first-child { color: #b8ab8d; }
+      .acct-box .signout { width: 100%; margin-top: 1.1rem; cursor: pointer; background: transparent; color: #d4af37; border: 1px solid #8a6d1f; border-radius: 8px; padding: 0.7rem; font-family: "Archivo Narrow", sans-serif; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85rem; }
     </style>
   </head>
   <body>
@@ -321,6 +344,10 @@
           <a href="#sports">Sports</a>
           <a href="#membership">Membership</a>
           <a href="#booking">Booking</a>
+          <span class="acct-slot" id="acctSlot">
+            <button class="acct-btn" type="button" data-acct-open="signin">Sign In</button>
+            <button class="acct-btn solid" type="button" data-acct-open="join">Join Free</button>
+          </span>
         </nav>
       </div>
     </div>
@@ -613,7 +640,9 @@
                 <li><strong>First word</strong> on new volumes, card drops and show dates.</li>
               </ul>
               <div class="actions">
-                <a class="btn btn-gold" href="https://linktr.ee/robvillin" target="_blank" rel="noopener">Follow Everything — Linktree</a>
+                <button class="btn btn-gold" type="button" data-acct-open="join" style="cursor:pointer">Create Your Free Account</button>
+                <button class="btn btn-ghost" type="button" data-acct-open="signin" style="cursor:pointer">Sign In</button>
+                <a class="btn btn-ghost" href="https://linktr.ee/robvillin" target="_blank" rel="noopener">Follow Everything — Linktree</a>
               </div>
             </div>
           </article>
@@ -719,6 +748,178 @@
     <script>
       document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
+    <!-- ================= MEMBER ACCOUNTS ================= -->
+    <div class="acct-overlay" id="acctOverlay" role="dialog" aria-modal="true" aria-label="Member account">
+      <div class="acct-box">
+        <button class="close" type="button" id="acctClose" aria-label="Close">×</button>
+
+        <div id="viewAuth">
+          <h3 id="authTitle">Join the Fan Club</h3>
+          <p class="sub">Free forever. One account works here and at American Black News Weekly.</p>
+          <div class="acct-tabs">
+            <button type="button" id="tabJoin" class="on">Join Free</button>
+            <button type="button" id="tabSignin">Sign In</button>
+          </div>
+          <div id="nameField">
+            <label for="acctName">Your name</label>
+            <input id="acctName" type="text" autocomplete="name" placeholder="Name" />
+          </div>
+          <label for="acctEmail">Email</label>
+          <input id="acctEmail" type="email" autocomplete="email" placeholder="you@email.com" />
+          <label for="acctPass">Password</label>
+          <input id="acctPass" type="password" autocomplete="current-password" placeholder="Password" />
+          <p class="err" id="authErr"></p>
+          <button class="go" type="button" id="authGo">Create My Account</button>
+          <button class="google" type="button" id="authGoogle">Continue with Google</button>
+        </div>
+
+        <div id="viewProfile" hidden>
+          <h3>My Profile</h3>
+          <p class="sub">Your Beagle Boyz Entertainment member account.</p>
+          <div class="rowline"><span>Name</span><span id="profName">—</span></div>
+          <div class="rowline"><span>Email</span><span id="profEmail">—</span></div>
+          <div class="rowline"><span>Member since</span><span id="profSince">—</span></div>
+          <div class="rowline"><span>Tier</span><span>Fan Club — Free</span></div>
+          <label for="profNameEdit">Change your name</label>
+          <input id="profNameEdit" type="text" autocomplete="name" placeholder="New name" />
+          <p class="err" id="profErr"></p>
+          <button class="go" type="button" id="profSave">Save Name</button>
+          <button class="signout" type="button" id="profSignOut">Sign Out</button>
+        </div>
+
+      </div>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+      import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyB0C40hqlMIiZ1EJuYaVQxG8OtGJuc2RM8",
+        authDomain: "beagle-boyz-entertainment.firebaseapp.com",
+        projectId: "beagle-boyz-entertainment",
+        storageBucket: "beagle-boyz-entertainment.firebasestorage.app",
+        messagingSenderId: "678893819686",
+        appId: "1:678893819686:web:29c144575d6e3c19f813e7"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const provider = new GoogleAuthProvider();
+
+      const overlay = document.getElementById("acctOverlay");
+      const viewAuth = document.getElementById("viewAuth");
+      const viewProfile = document.getElementById("viewProfile");
+      const slot = document.getElementById("acctSlot");
+      const authErr = document.getElementById("authErr");
+      const profErr = document.getElementById("profErr");
+      let mode = "join";
+
+      function friendly(e) {
+        const c = (e && e.code) || "";
+        if (c.includes("email-already-in-use")) return "That email already has an account — try Sign In instead.";
+        if (c.includes("invalid-credential") || c.includes("wrong-password") || c.includes("user-not-found")) return "That email and password don't match an account. Check them and try again.";
+        if (c.includes("weak-password")) return "That password is too short — use at least 6 characters.";
+        if (c.includes("invalid-email")) return "That email doesn't look right — check it and try again.";
+        if (c.includes("popup-closed-by-user") || c.includes("cancelled-popup")) return "The Google window closed before finishing — try again.";
+        if (c.includes("network")) return "Network hiccup — check your connection and try again.";
+        return "Something went wrong — try again in a moment.";
+      }
+
+      function setMode(m) {
+        mode = m;
+        document.getElementById("tabJoin").classList.toggle("on", m === "join");
+        document.getElementById("tabSignin").classList.toggle("on", m === "signin");
+        document.getElementById("nameField").style.display = m === "join" ? "" : "none";
+        document.getElementById("authTitle").textContent = m === "join" ? "Join the Fan Club" : "Welcome Back";
+        document.getElementById("authGo").textContent = m === "join" ? "Create My Account" : "Sign In";
+        authErr.textContent = "";
+      }
+
+      function openAcct(m) {
+        if (auth.currentUser) { showProfile(); }
+        else { viewAuth.hidden = false; viewProfile.hidden = true; setMode(m || "join"); }
+        overlay.classList.add("open");
+      }
+      function closeAcct() { overlay.classList.remove("open"); }
+
+      function showProfile() {
+        const u = auth.currentUser;
+        if (!u) return;
+        viewAuth.hidden = true; viewProfile.hidden = false;
+        document.getElementById("profName").textContent = u.displayName || "—";
+        document.getElementById("profEmail").textContent = u.email || "—";
+        const since = u.metadata && u.metadata.creationTime ? new Date(u.metadata.creationTime) : null;
+        document.getElementById("profSince").textContent = since ? since.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "—";
+        document.getElementById("profNameEdit").value = u.displayName || "";
+        profErr.textContent = "";
+      }
+
+      function renderSlot() {
+        const u = auth.currentUser;
+        if (!u) {
+          slot.innerHTML = '<button class="acct-btn" type="button" data-acct-open="signin">Sign In</button><button class="acct-btn solid" type="button" data-acct-open="join">Join Free</button>';
+        } else {
+          const first = (u.displayName || u.email || "Member").split(" ")[0];
+          slot.innerHTML = '<span class="acct-name">' + first.replace(/[<>&"]/g, "") + '</span><button class="acct-btn" type="button" id="slotProfile">My Profile</button><button class="acct-btn" type="button" id="slotOut">Sign Out</button>';
+          document.getElementById("slotProfile").addEventListener("click", function () { showProfile(); overlay.classList.add("open"); });
+          document.getElementById("slotOut").addEventListener("click", function () { signOut(auth); });
+        }
+        bindOpeners();
+      }
+
+      function bindOpeners() {
+        document.querySelectorAll("[data-acct-open]").forEach(function (b) {
+          b.onclick = function () { openAcct(b.getAttribute("data-acct-open")); };
+        });
+      }
+
+      document.getElementById("tabJoin").addEventListener("click", function () { setMode("join"); });
+      document.getElementById("tabSignin").addEventListener("click", function () { setMode("signin"); });
+      document.getElementById("acctClose").addEventListener("click", closeAcct);
+      overlay.addEventListener("click", function (e) { if (e.target === overlay) closeAcct(); });
+
+      document.getElementById("authGo").addEventListener("click", async function () {
+        authErr.textContent = "";
+        const email = document.getElementById("acctEmail").value.trim();
+        const pass = document.getElementById("acctPass").value;
+        const name = document.getElementById("acctName").value.trim();
+        try {
+          if (mode === "join") {
+            const cred = await createUserWithEmailAndPassword(auth, email, pass);
+            if (name) await updateProfile(cred.user, { displayName: name });
+          } else {
+            await signInWithEmailAndPassword(auth, email, pass);
+          }
+          closeAcct();
+        } catch (e) { authErr.textContent = friendly(e); }
+      });
+
+      document.getElementById("authGoogle").addEventListener("click", async function () {
+        authErr.textContent = "";
+        try { await signInWithPopup(auth, provider); closeAcct(); }
+        catch (e) {
+          if ((e.code || "").includes("popup-blocked") || (e.code || "").includes("operation-not-supported")) {
+            try { await signInWithRedirect(auth, provider); return; } catch (e2) { authErr.textContent = friendly(e2); return; }
+          }
+          authErr.textContent = friendly(e);
+        }
+      });
+
+      document.getElementById("profSave").addEventListener("click", async function () {
+        profErr.textContent = "";
+        const name = document.getElementById("profNameEdit").value.trim();
+        if (!name) { profErr.textContent = "Type the name you want on the account first."; return; }
+        try { await updateProfile(auth.currentUser, { displayName: name }); showProfile(); renderSlot(); }
+        catch (e) { profErr.textContent = friendly(e); }
+      });
+      document.getElementById("profSignOut").addEventListener("click", function () { signOut(auth); closeAcct(); });
+
+      getRedirectResult(auth).catch(function () {});
+      onAuthStateChanged(auth, function () { renderSlot(); });
+      bindOpeners();
+    </script>
+
     <script>
       /* Beagle Boyz HQ view counter — CounterAPI v2, workspace beagleboyz-losttapes.
          Fires once per page load; reads happen only on the private admin page. */
