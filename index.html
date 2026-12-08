@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Beagle Boyz HQ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f3eee1;
+        --ink: #171410;
+        --ink-dim: #5c5546;
+        --gold: #a97e14;
+        --gold-bright: #e8c766;
+        --gold-deep: #8a6508;
+        --panel: #101010;
+        --panel-2: #1a1a1a;
+        --panel-ink: #f5efe0;
+        --panel-dim: #c9c0aa;
+        --line: #ddd3b8;
+        --card-bg: #fbf8ef;
+        --card-line: #ddd3b8;
+        --focus: #a97e14;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0a0a;
+          --ink: #f5efe0;
+          --ink-dim: #b3a98f;
+          --gold: #e8c766;
+          --gold-deep: #c9a227;
+          --line: #2c2c2c;
+          --card-bg: #141414;
+          --card-line: #2c2c2c;
+          --focus: #e8c766;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; }
+      a { color: inherit; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 74rem; margin: 0 auto; padding: 0 1rem 3rem; }
+      @media (min-width: 52rem) { .wrap { padding: 0 1.5rem 4rem; } }
+
+      /* ---------- Top nav (the company site map) ---------- */
+      .topnav {
+        position: sticky; top: 0; z-index: 20;
+        background: #0a0a0a; border-bottom: 2px solid var(--gold-deep);
+      }
+      .topnav .in {
+        max-width: 74rem; margin: 0 auto; padding: 0.55rem 1rem;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.1rem;
+      }
+      @media (min-width: 52rem) { .topnav .in { padding: 0.55rem 1.5rem; } }
+      .topnav .brand {
+        font-family: "Archivo Narrow", "Archivo", sans-serif; font-weight: 700;
+        letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.95rem;
+        color: var(--gold-bright); text-decoration: none; margin-right: auto;
+      }
+      .topnav nav { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; }
+      .topnav nav a {
+        color: var(--panel-ink); text-decoration: none; font-size: 0.88rem; font-weight: 700;
+        padding: 0.45rem 0.1rem; min-height: 2.75rem; display: inline-flex; align-items: center;
+      }
+      .topnav nav a:hover { color: var(--gold-bright); }
+
+      /* ---------- Hero / Home ---------- */
+      .hero { display: grid; gap: 1rem; padding-top: 1.4rem; }
+      @media (min-width: 52rem) { .hero { grid-template-columns: 1.25fr 1fr; align-items: stretch; } }
+      .hero-main {
+        background: var(--panel); color: var(--panel-ink);
+        border: 1px solid #2c2c2c; border-radius: 6px; padding: 1.4rem 1.3rem 1.5rem;
+        display: flex; flex-direction: column;
+      }
+      .hero-main .wordmark { display: block; max-width: 26rem; }
+      .hero-main .wordmark img { display: block; width: 100%; height: auto; }
+      .hero-main h1 {
+        margin: 1.2rem 0 0; font-size: clamp(1.9rem, 5.5vw, 2.9rem); font-weight: 900;
+        line-height: 1.04; letter-spacing: -0.01em;
+      }
+      .hero-main h1 .gold { color: var(--gold-bright); }
+      .hero-main p { margin: 0.85rem 0 0; color: var(--panel-dim); font-size: 1.02rem; line-height: 1.6; max-width: 34rem; }
+      .hero-main .hero-actions { margin-top: auto; padding-top: 1.3rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+      .feature {
+        background: var(--panel); color: var(--panel-ink);
+        border: 1px solid var(--gold-deep); border-radius: 6px; overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      .feature .art { position: relative; display: block; background: #000; }
+      .feature .art img { display: block; width: 100%; height: 15rem; object-fit: cover; object-position: center 22%; }
+      .feature .free {
+        position: absolute; top: 0.7rem; left: 0.7rem;
+        background: var(--gold-bright); color: #141414; font-weight: 900; font-size: 0.8rem;
+        letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.6rem; border-radius: 4px;
+      }
+      .feature .body { padding: 1.05rem 1.15rem 1.2rem; display: flex; flex-direction: column; flex: 1; }
+      .feature .kicker, .kicker {
+        font-family: "Archivo Narrow", "Archivo", sans-serif; font-size: 0.8rem; font-weight: 700;
+        letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
+      }
+      .feature .kicker { color: var(--gold-bright); }
+      .feature h2 { margin: 0.3rem 0 0; font-size: 1.5rem; font-weight: 900; line-height: 1.1; }
+      .feature p { margin: 0.55rem 0 0; color: var(--panel-dim); font-size: 0.95rem; line-height: 1.55; }
+      .feature .actions { margin-top: auto; padding-top: 1rem; }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+        min-height: 3.25rem; padding: 0.7rem 1.15rem; border-radius: 6px;
+        font-size: 1rem; font-weight: 800; text-decoration: none; text-align: center;
+      }
+      .btn svg { width: 1.15rem; height: 1.15rem; flex: none; }
+      .btn-gold { background: var(--gold-bright); color: #141414; }
+      .btn-gold:hover { filter: brightness(1.07); }
+      .btn-ghost { border: 1.5px solid #4a4a4a; color: var(--panel-ink); }
+      .btn-ghost:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+      .btn-dark { background: var(--panel); color: var(--panel-ink); border: 1px solid #2c2c2c; }
+      .btn-dark:hover { border-color: var(--gold-deep); }
+      .btn-outline { border: 1.5px solid var(--gold-deep); color: var(--ink); }
+      .btn-outline:hover { border-color: var(--gold); color: var(--gold-deep); }
+      .actions { display: flex; flex-direction: column; gap: 0.55rem; }
+      .actions.row-actions { flex-direction: row; flex-wrap: wrap; }
+      .actions.row-actions .btn { flex: 1 1 10rem; }
+
+      /* ---------- Status strip ---------- */
+      .strip {
+        margin-top: 1rem; background: var(--gold-bright); color: #171410;
+        border-radius: 6px; padding: 0.8rem 1.1rem;
+        display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem;
+        font-size: 0.92rem; font-weight: 700; line-height: 1.45;
+      }
+      .strip span b { font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.8rem; }
+
+      /* ---------- Section heads ---------- */
+      .sec-head { display: flex; align-items: baseline; gap: 0.8rem; margin: 2.6rem 0 1rem; scroll-margin-top: 4.5rem; }
+      .sec-head h2 {
+        margin: 0; font-family: "Archivo Narrow", "Archivo", sans-serif;
+        font-size: 1.35rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      }
+      .sec-head .rule { flex: 1; height: 2px; background: var(--line); }
+      .sec-head .tag { font-size: 0.82rem; font-weight: 700; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+      section { scroll-margin-top: 4.5rem; }
+      .sec-intro { margin: -0.3rem 0 1rem; color: var(--ink-dim); line-height: 1.6; max-width: 44rem; }
+
+      /* ---------- Price ladder ---------- */
+      .ladder { display: grid; gap: 0.7rem; }
+      @media (min-width: 52rem) { .ladder { grid-template-columns: repeat(4, 1fr); } }
+      .step {
+        background: var(--card-bg); border: 1px solid var(--card-line); border-top: 4px solid var(--gold-deep);
+        border-radius: 6px; padding: 1rem 1.05rem 1.1rem;
+      }
+      .step .price { font-size: 1.7rem; font-weight: 900; line-height: 1; }
+      .step .price small { font-size: 0.85rem; font-weight: 700; color: var(--ink-dim); }
+      .step h3 { margin: 0.5rem 0 0; font-size: 1.02rem; font-weight: 800; }
+      .step p { margin: 0.4rem 0 0; color: var(--ink-dim); font-size: 0.9rem; line-height: 1.5; }
+      .step.here { border-top-color: var(--gold-bright); background: var(--panel); color: var(--panel-ink); }
+      .step.here p { color: var(--panel-dim); }
+      .step.here .price small { color: var(--panel-dim); }
+
+      /* ---------- Dark cards ---------- */
+      .grid-2 { display: grid; gap: 1rem; }
+      @media (min-width: 52rem) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+      .grid-3 { display: grid; gap: 1rem; }
+      @media (min-width: 52rem) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+      .card {
+        background: var(--panel); color: var(--panel-ink);
+        border: 1px solid #2c2c2c; border-radius: 6px; overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      .card .art { display: block; background: #000; }
+      .card .art img { display: block; width: 100%; height: 13rem; object-fit: cover; }
+      .card .art img.top { object-position: center 18%; }
+      .card .art img.square { height: auto; aspect-ratio: 1; }
+      .card .body { padding: 1.1rem 1.15rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+      .card .kicker { color: var(--gold-bright); }
+      .card h3 { margin: 0.35rem 0 0; font-size: 1.4rem; font-weight: 900; line-height: 1.12; }
+      .card p { margin: 0.6rem 0 0; color: var(--panel-dim); font-size: 0.95rem; line-height: 1.55; }
+      .card .status {
+        margin: 0.8rem 0 0; padding: 0.55rem 0.7rem; border: 1px solid #3a3a3a; border-radius: 6px;
+        font-size: 0.85rem; line-height: 1.45; color: var(--panel-ink);
+      }
+      .card .status strong { color: var(--gold-bright); }
+      .card .actions { margin-top: auto; padding-top: 1.1rem; }
+
+      .artist { display: grid; grid-template-columns: 7.5rem 1fr; }
+      @media (min-width: 52rem) { .artist { grid-template-columns: 10.5rem 1fr; } }
+      .artist .art img { height: 100%; min-height: 11rem; }
+      .artist .body { padding: 1rem 1.05rem 1.1rem; }
+      .artist h3 { font-size: 1.2rem; }
+      .artist .actions { padding-top: 0.9rem; }
+      .artist .btn { min-height: 3rem; font-size: 0.95rem; }
+
+      /* ---------- Editorial (News / Sports / Interviews) ---------- */
+      .paper {
+        background: var(--card-bg); border: 1px solid var(--card-line); border-radius: 6px;
+        padding: 1.2rem 1.25rem 1.3rem;
+      }
+      .paper .dateline {
+        font-family: "Archivo Narrow", "Archivo", sans-serif; font-size: 0.8rem; font-weight: 700;
+        letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+        border-bottom: 2px solid var(--ink); padding-bottom: 0.5rem;
+      }
+      .paper h3 {
+        margin: 0.7rem 0 0; font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.45rem; font-weight: 700; line-height: 1.25;
+      }
+      .paper p { margin: 0.6rem 0 0; line-height: 1.65; font-size: 0.98rem; }
+      .paper p.dim { color: var(--ink-dim); }
+      .paper ul { margin: 0.6rem 0 0; padding-left: 1.15rem; line-height: 1.65; font-size: 0.98rem; }
+      .paper .actions { margin-top: 1.1rem; flex-direction: row; flex-wrap: wrap; }
+      .paper .actions .btn { flex: 1 1 10rem; }
+
+      /* ---------- Link rows ---------- */
+      .rows { display: grid; gap: 0.6rem; }
+      @media (min-width: 52rem) { .rows { grid-template-columns: 1fr 1fr; } }
+      .row {
+        display: flex; align-items: center; gap: 0.85rem; min-height: 4rem;
+        padding: 0.7rem 1rem; border-radius: 6px; text-decoration: none;
+        background: var(--panel); color: var(--panel-ink); border: 1px solid #2c2c2c;
+      }
+      .row:hover { border-color: var(--gold-deep); }
+      .row .ic {
+        flex: none; width: 2.5rem; height: 2.5rem; border-radius: 6px;
+        display: grid; place-items: center; background: var(--panel-2); color: var(--gold-bright);
+        border: 1px solid #3a3a3a; font-weight: 900; font-size: 0.8rem; letter-spacing: 0.04em;
+      }
+      .row .ic svg { width: 1.3rem; height: 1.3rem; }
+      .row .txt { flex: 1; min-width: 0; }
+      .row .name { display: block; font-weight: 800; font-size: 1rem; }
+      .row .sub { display: block; color: var(--panel-dim); font-size: 0.85rem; margin-top: 0.1rem; overflow-wrap: anywhere; }
+      .row .go { flex: none; color: var(--gold-bright); font-weight: 900; font-size: 1.2rem; }
+
+      /* ---------- Membership ---------- */
+      .member-free { border-top: 4px solid var(--gold-bright); }
+      .member-list { margin: 0.7rem 0 0; padding: 0; list-style: none; }
+      .member-list li { padding: 0.45rem 0 0.45rem 1.4rem; position: relative; color: var(--panel-dim); font-size: 0.95rem; line-height: 1.5; border-top: 1px solid #2c2c2c; }
+      .member-list li:first-child { border-top: 0; }
+      .member-list li::before { content: "—"; position: absolute; left: 0; color: var(--gold-bright); font-weight: 900; }
+      .member-list li strong { color: var(--panel-ink); }
+
+      /* ---------- The board ---------- */
+      .board {
+        background: var(--panel); color: var(--panel-ink);
+        border: 1px solid #2c2c2c; border-radius: 6px; padding: 1.15rem 1.15rem 0.6rem;
+      }
+      .board ul { margin: 0; padding: 0; list-style: none; }
+      .board li {
+        display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.6rem;
+        padding: 0.75rem 0; border-top: 1px solid #2c2c2c; line-height: 1.55; font-size: 0.97rem;
+      }
+      .board li:first-child { border-top: 0; padding-top: 0.15rem; }
+      .board .n {
+        width: 1.6rem; height: 1.6rem; border-radius: 50%; margin-top: 0.1rem;
+        background: var(--gold-bright); color: #141414; font-weight: 900; font-size: 0.85rem;
+        display: grid; place-items: center;
+      }
+      .board strong { color: var(--gold-bright); }
+      .board .dim { color: var(--panel-dim); }
+
+      /* ---------- Booking band ---------- */
+      .booking {
+        margin-top: 2.6rem; background: var(--panel); color: var(--panel-ink);
+        border: 1px solid var(--gold-deep); border-radius: 6px; padding: 1.4rem 1.3rem;
+        display: grid; gap: 1rem; align-items: center;
+      }
+      @media (min-width: 52rem) { .booking { grid-template-columns: 1fr auto; } }
+      .booking h2 { margin: 0; font-size: 1.5rem; font-weight: 900; }
+      .booking p { margin: 0.45rem 0 0; color: var(--panel-dim); line-height: 1.55; max-width: 36rem; }
+
+      /* ---------- Videos ---------- */
+      .videos-panel {
+        background: var(--panel); color: var(--panel-ink);
+        border: 1px solid var(--gold-deep); border-radius: 6px; padding: 1.15rem 1.15rem 1.3rem;
+      }
+      @media (min-width: 52rem) { .videos-panel { padding: 1.4rem 1.5rem 1.5rem; } }
+      .videos-panel .v-sub { margin: 0; color: var(--panel-dim); font-size: 0.95rem; line-height: 1.55; max-width: 38rem; }
+      .v-grid { margin-top: 1.1rem; display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+      @media (min-width: 40rem) { .v-grid { grid-template-columns: 1fr 1fr; } }
+      .v-item { margin: 0; }
+      .v-item video {
+        display: block; width: 100%; height: auto; aspect-ratio: 9 / 16;
+        max-height: 78vh; object-fit: cover; background: #000;
+        border-radius: 6px; border: 1px solid #2c2c2c;
+      }
+      .v-item figcaption { padding: 0.65rem 0.1rem 0; }
+      .v-item .v-title { display: block; font-weight: 900; text-transform: uppercase; font-size: 1.05rem; letter-spacing: 0.01em; }
+      .v-item .v-cap { display: block; margin-top: 0.2rem; color: var(--panel-dim); font-size: 0.9rem; line-height: 1.45; }
+      footer { margin-top: 2.4rem; text-align: center; color: var(--ink-dim); font-size: 0.9rem; line-height: 1.6; }
+      footer .fmark { display: block; width: min(15rem, 70%); margin: 0 auto 0.7rem; background: #000; border-radius: 6px; padding: 0.5rem 0.7rem 0.35rem; border: 1px solid #2c2c2c; }
+      footer .fmark img { display: block; width: 100%; height: auto; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= SITE MAP NAV ================= -->
+    <div class="topnav">
+      <div class="in">
+        <a class="brand" href="#home">Beagle Boyz HQ</a>
+        <nav aria-label="Beagle Boyz Entertainment">
+          <a href="#lost-tapes">The Lost Tapes</a>
+          <a href="#artists">Artists</a>
+          <a href="#magazine">Magazine</a>
+          <a href="#videos">Videos</a>
+          <a href="#merch">Merch &amp; Cards</a>
+          <a href="#interviews">Interviews</a>
+          <a href="#news">News</a>
+          <a href="#sports">Sports</a>
+          <a href="#membership">Membership</a>
+          <a href="#booking">Booking</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="wrap">
+
+      <!-- ================= HOME ================= -->
+      <section id="home" class="hero">
+        <div class="hero-main">
+          <span class="wordmark"><img src="assets/wordmark.png" alt="Beagle Boyz Entertainment — gold graffiti wordmark with crown, Las Vegas record label, founded by Rob Villin" /></span>
+          <h1>The home of <span class="gold">THE LOST TAPES</span> — Las Vegas, built independent.</h1>
+          <p>Beagle Boyz Entertainment is Rob Villin's label: ten volumes of THE LOST TAPES, a signed roster built through blood, a magazine that covers it all, and a store that sells it direct. This is headquarters — every door in the building, one tap away.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="https://robvillin.github.io/lost-tapes/">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              Play the Music
+            </a>
+            <a class="btn btn-ghost" href="#membership">Join the Fan Club — Free</a>
+          </div>
+        </div>
+
+        <article class="feature">
+          <span class="art">
+            <img src="assets/point-blank-cover.webp" alt="4 Tha Ride cover — Yo. Dot and Rob Villin blinged out with Beagle Boyz graffiti across the top, Milwaukee 2 Vegas" />
+            <span class="free">Free for everybody</span>
+          </span>
+          <div class="body">
+            <span class="kicker">The Single · Lost Tapes Vol. 10</span>
+            <h2>“4 Tha Ride”</h2>
+            <p>Yo. Dot ft. Rob Villin. The one track on the whole page that stays open for every visitor — no card, no code, just press play.</p>
+            <div class="actions">
+              <a class="btn btn-gold" href="https://robvillin.github.io/lost-tapes/#album-9">Play the Single — Vol. 10</a>
+              <a class="btn btn-ghost" href="https://robvillin.github.io/lost-tapes/#yo-dot">Meet Yo. Dot</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="strip" role="note">
+        <span><b>Out now</b> Vol. 10 — “4 Tha Ride”</span>
+        <span><b>Catalogue</b> 10 volumes · 23 tracks</span>
+        <span><b>Previews</b> Live on YouTube, SoundCloud &amp; Audiomack</span>
+        <span><b>Summerfest 2027</b> Yo. Dot application in — awaiting review</span>
+      </div>
+
+      <!-- ================= THE PRICE LADDER ================= -->
+      <div class="sec-head" id="ladder">
+        <h2>How You Get In</h2><span class="rule"></span><span class="tag">The Ladder</span>
+      </div>
+      <div class="ladder">
+        <div class="step here">
+          <div class="price">FREE</div>
+          <h3>Previews everywhere</h3>
+          <p>60-second previews on YouTube, SoundCloud, Audiomack and right here — plus “4 Tha Ride” in full, on the house.</p>
+        </div>
+        <div class="step">
+          <div class="price">$1 <small>per card</small></div>
+          <h3>One song, unlocked</h3>
+          <p>The $1 download card carries its own one-time code. Scan it and that one song opens on the music page.</p>
+        </div>
+        <div class="step">
+          <div class="price">$5 <small>poster card</small></div>
+          <h3>All-access listening</h3>
+          <p>The $5 all-access poster card unlocks every song to listen to on the music page — the whole playlist, one scan.</p>
+        </div>
+        <div class="step">
+          <div class="price">$9 <small>full album</small></div>
+          <h3>Own the files</h3>
+          <p>THE LOST TAPES, the full album with full-length cuts, on Bandcamp — yours to keep, not just to stream.</p>
+        </div>
+      </div>
+
+      <!-- ================= THE LOST TAPES ================= -->
+      <section id="lost-tapes">
+        <div class="sec-head">
+          <h2>The Lost Tapes</h2><span class="rule"></span><span class="tag">Vol. 1–10 · 23 Tracks</span>
+        </div>
+        <p class="sec-intro">Ten volumes, one sound — every track remixed to the same standard. Tap a cover on the music page to play that volume. Full songs stay behind the cards; the previews and “4 Tha Ride” stay open.</p>
+        <div class="grid-2">
+          <article class="card">
+            <span class="art"><img class="square" src="assets/vol1.jpg" alt="THE LOST TAPES Vol. 1 cover — Rob Villin iced out in the club, framed black and gold" loading="lazy" /></span>
+            <div class="body">
+              <span class="kicker">Where It Started · Vol. 1</span>
+              <h3>Vol. 1 — da lick</h3>
+              <p>The first tape: “da lick,” “baby dont” and “mamas house.” The volume that leads the $1 card rollout — 500 cards, one volume at a time, the next one unlocks when this one sells through.</p>
+              <div class="actions">
+                <a class="btn btn-gold" href="https://robvillin.github.io/lost-tapes/">Open Vol. 1 on the Music Page</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="art"><img class="square" src="assets/vol10.jpg" alt="THE LOST TAPES Vol. 10 cover — 4 Tha Ride, framed black and gold" loading="lazy" /></span>
+            <div class="body">
+              <span class="kicker">Latest Drop · Vol. 10</span>
+              <h3>Vol. 10 — “4 Tha Ride”</h3>
+              <p>Yo. Dot ft. Rob Villin — Milwaukee to Vegas, the Brainiac Beagle and Big Tyme Beagle on one record. The free extra: open to every visitor on the music page.</p>
+              <div class="actions">
+                <a class="btn btn-gold" href="https://robvillin.github.io/lost-tapes/#album-9">Jump Straight to Vol. 10</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= ARTISTS ================= -->
+      <section id="artists">
+        <div class="sec-head">
+          <h2>The Artists</h2><span class="rule"></span><span class="tag">Label Roster</span>
+        </div>
+        <div class="grid-2">
+          <article class="card artist">
+            <span class="art"><img src="assets/vol1.jpg" alt="Rob Villin — THE LOST TAPES Vol. 1 cover" loading="lazy" /></span>
+            <div class="body">
+              <span class="kicker">Founder · Big Tyme Beagle</span>
+              <h3>Rob Villin</h3>
+              <p>San Diego battle-rap roots, Las Vegas home base. Ten volumes deep as Rob T.M.F. Villin — and the man who built the label around the music.</p>
+              <div class="actions">
+                <a class="btn btn-gold" href="https://robvillin.github.io/lost-tapes/">Hear the Catalogue</a>
+              </div>
+            </div>
+          </article>
+          <article class="card artist">
+            <span class="art"><img src="assets/yo-dot-vol1.webp" alt="Yo. Dot Bar$ Vol. 1 cover — watercolor of Yo. Dot on the steps, From Milwaukee to Vegas in gold graffiti" loading="lazy" /></span>
+            <div class="body">
+              <span class="kicker">First Signing · The Brainiac Beagle</span>
+              <h3>Yo. Dot Bar$</h3>
+              <p>Rob's first cousin, Milwaukee battle rap — built through blood. Returning Summerfest performer; his 2027 application is in. His page: the story, the covers, the $1 card, the “4 Tha Ride” preview.</p>
+              <div class="actions">
+                <a class="btn btn-gold" href="https://robvillin.github.io/lost-tapes/#yo-dot">Open Yo. Dot's Page</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= MAGAZINE ================= -->
+      <section id="magazine">
+        <div class="sec-head">
+          <h2>The Magazine</h2><span class="rule"></span><span class="tag">American Black News Weekly</span>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <span class="art"><img class="top" src="assets/magazine-cover.jpg" alt="The Lost Tapes magazine cover — American Black News Weekly: Rob Villin Builds Beagle Boyz Entertainment His Way" loading="lazy" /></span>
+            <div class="body">
+              <span class="kicker">The Cover Story</span>
+              <h3>The Lost Tapes Magazine</h3>
+              <p>58 pages: ten volumes, twenty-one songs, the videos, the merch as worn, Yo. Dot's signing, and the full 171-item catalogue in the back.</p>
+              <p class="status"><strong>Where it stands:</strong> Finished. Its own American Black News Weekly site opens next — this page will link straight to it the day it lands.</p>
+              <div class="actions">
+                <a class="btn btn-gold" href="https://robvillin.github.io/lost-tapes/">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5.5C10.3 3.9 7.9 3 5 3H3.5v15H5c2.9 0 5.3.9 7 2.5 1.7-1.6 4.1-2.5 7-2.5h1.5V3H19c-2.9 0-5.3.9-7 2.5zm0 2.2c1.4-1.1 3.2-1.7 5.5-1.7H18v9.5h-.5c-2 0-3.9.4-5.5 1.3-1.6-.9-3.5-1.3-5.5-1.3H6V6h.5c2.3 0 4.1.6 5.5 1.7z"/></svg>
+                  Hear the Music It Covers
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="art"><img class="top" src="assets/yo-dot-promo.webp" alt="Yo. Dot standing in front of the black Tahoe wrapped in gold — Yo Dot BaR$, the label logo and Milwaukee to Vegas" loading="lazy" /></span>
+            <div class="body">
+              <span class="kicker">Inside the Issue</span>
+              <h3>Milwaukee 2 Vegas</h3>
+              <p>The Yo. Dot story gets its own spread: the Vol. 1 watercolor cover, the wrapped-Tahoe Vol. 2 promo, and the road from Milwaukee battle rap to a Las Vegas label.</p>
+              <div class="actions">
+                <a class="btn btn-gold" href="https://robvillin.github.io/lost-tapes/#yo-dot">Read Yo. Dot's Story</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= VIDEOS ================= -->
+      <section id="videos">
+        <div class="sec-head">
+          <h2>Videos</h2><span class="rule"></span><span class="tag">On Screen</span>
+        </div>
+        <div class="videos-panel">
+          <p class="v-sub">The videos from the play page, home at HQ now — the official video and Rob Villin's freestyle. Press play and watch.</p>
+          <div class="v-grid">
+            <figure class="v-item">
+              <video controls preload="none" playsinline poster="assets/video-dos-and-donts-poster.jpg" aria-label="Do'$ and Don't$ — the official music video: Rob Villin's real performance video">
+                <source src="assets/video-dos-and-donts.mp4" type="video/mp4" />
+                Your browser can't play this video — you can still hear Do'$ &amp; Don't$ on Vol. 9 over on the music page.
+              </video>
+              <figcaption>
+                <span class="v-title">Do'$ &amp; Don't$ — Official Video</span>
+                <span class="v-cap">The official video — Rob Villin's real performance, the Vol. 9 closer on screen.</span>
+              </figcaption>
+            </figure>
+            <figure class="v-item">
+              <video controls preload="none" playsinline poster="assets/video-rob-villin-freestyle-poster.jpg" aria-label="Rob Villin Freestyle — Rob Villin freestyling in a black-and-white mugshot-filter clip">
+                <source src="assets/video-rob-villin-freestyle.mp4" type="video/mp4" />
+                Your browser can't play this video — you can still hear Rob Villin over on the music page.
+              </video>
+              <figcaption>
+                <span class="v-title">Rob Villin Freestyle</span>
+                <span class="v-cap">Rob Villin spitting a freestyle, shot in black and white through the mugshot filter.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MERCH & CARDS ================= -->
+      <section id="merch">
+        <div class="sec-head">
+          <h2>Merch &amp; Cards</h2><span class="rule"></span><span class="tag">The Store</span>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <span class="art"><img class="top" src="assets/store-merch.webp" alt="Beagle Boyz merch as worn — black hoodie with the gold graffiti Beagle Boyz print and a black beanie with gold Beagle Boyz lettering" loading="lazy" /></span>
+            <div class="body">
+              <span class="kicker">Shopify</span>
+              <h3>The Full Line</h3>
+              <p>Lost Tapes apparel with the full label logo, the Gold Set — lighters, trays, mugs, cassette USBs — bags &amp; packs, and the download cards themselves.</p>
+              <p class="status"><strong>Where it stands:</strong> 11 products built and sitting in draft. Pick the paid plan, rename it Beagle Boyz Entertainment, hang the pictures — then flip it live.</p>
+              <div class="actions">
+                <a class="btn btn-gold" href="https://z4z0vf-rx.myshopify.com" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h2l2.4 12.2A2 2 0 0 0 10.4 18h7.9a2 2 0 0 0 2-1.6L21.6 8H6.1M9 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm9 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>
+                  Open the Store
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="body">
+              <span class="kicker">The Cards Are the Key</span>
+              <h3>$1 Cards · $5 All-Access</h3>
+              <p>The cards aren't merch on the side — they're how the music opens. One volume at a time: 500 cards for Vol. 1, push all 500, then Vol. 2 unlocks, and so on up the staircase. At 20 cards a day, one volume clears in 25 days and printing pays for itself by day two.</p>
+              <p class="status"><strong>Where it stands:</strong> Vol. 1 run ordered through GotPrint (order #31066472) — the payment was declined, so the run waits on one call to GotPrint Accounting: 877-922-7374, option 2.</p>
+              <div class="actions">
+                <a class="btn btn-gold" href="#ladder">See How the Ladder Works</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= INTERVIEWS ================= -->
+      <section id="interviews">
+        <div class="sec-head">
+          <h2>Interviews</h2><span class="rule"></span><span class="tag">In Their Own Words</span>
+        </div>
+        <div class="paper">
+          <div class="dateline">American Black News Weekly · The Interview Desk</div>
+          <h3>First up: the founder and the first signing.</h3>
+          <p>The interview series opens with Rob Villin on building Beagle Boyz Entertainment his way — San Diego to Las Vegas, battle rap to label owner — and Yo. Dot Bar$ on the Milwaukee scene, Summerfest, and signing with family.</p>
+          <p class="dim">The conversations are being lined up now. When they land, they run here first — free for every fan-club member.</p>
+        </div>
+      </section>
+
+      <!-- ================= NEWS & SPORTS ================= -->
+      <section id="news">
+        <div class="sec-head">
+          <h2>News &amp; Sports</h2><span class="rule"></span><span class="tag">American Black News Weekly</span>
+        </div>
+        <div class="grid-2">
+          <article class="paper">
+            <div class="dateline">Label News</div>
+            <h3>The latest from the label</h3>
+            <ul>
+              <li><strong>Vol. 10 is out.</strong> “4 Tha Ride” — Yo. Dot ft. Rob Villin — is live on the music page and open to everybody.</li>
+              <li><strong>Summerfest 2027:</strong> Yo. Dot's application is submitted and awaiting review; decisions come after entries close December 3.</li>
+              <li><strong>Distribution:</strong> Vol. 1–6 are in review at RouteNote — Spotify and Apple Music come next, and the Symphonic label application is filled and ready behind them.</li>
+              <li><strong>On stage:</strong> Eight venues pitched across Las Vegas and Milwaukee for the joint Rob + Yo. Dot bill.</li>
+            </ul>
+          </article>
+          <article class="paper" id="sports">
+            <div class="dateline">Sports Desk</div>
+            <h3>College ball, Rob's way</h3>
+            <p>Rob follows college basketball and college football and makes his own picks — the Sports Desk is where those picks and the talk around them live, in the American Black News Weekly voice.</p>
+            <p class="dim">Picks are Rob's own calls, shared for the conversation. Tickets are his to punch in — nobody here places a bet for anybody.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= MEMBERSHIP ================= -->
+      <section id="membership">
+        <div class="sec-head">
+          <h2>Membership</h2><span class="rule"></span><span class="tag">The Fan Club</span>
+        </div>
+        <div class="grid-2">
+          <article class="card member-free">
+            <div class="body">
+              <span class="kicker">Free Tier · Open Now</span>
+              <h3>The Fan Club</h3>
+              <ul class="member-list">
+                <li><strong>Every preview</strong> — all 23, across YouTube, SoundCloud and Audiomack.</li>
+                <li><strong>“4 Tha Ride” in full</strong> — the open track, no card needed.</li>
+                <li><strong>News, sports and interviews</strong> — the full American Black News Weekly desk.</li>
+                <li><strong>First word</strong> on new volumes, card drops and show dates.</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-gold" href="https://linktr.ee/robvillin" target="_blank" rel="noopener">Follow Everything — Linktree</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="body">
+              <span class="kicker">The Keys Stay the Keys</span>
+              <h3>Cards Still Unlock the Music</h3>
+              <p>Membership never gives the full songs away — that's what the cards are for, and it stays that way. The $1 card opens one song, the $5 poster card opens the whole playlist to listen, and the $9 Bandcamp album is the one you own.</p>
+              <p class="status"><strong>Paid tier:</strong> not open yet — the price gets set by Rob, and when it opens it will sit on top of the fan club without ever stepping around the card gate.</p>
+              <div class="actions">
+                <a class="btn btn-gold" href="https://robvillin.github.io/lost-tapes/">Go to the Music Page</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= WATCH & FOLLOW ================= -->
+      <div class="sec-head">
+        <h2>Watch &amp; Follow</h2><span class="rule"></span><span class="tag">Everywhere Else</span>
+      </div>
+      <div class="rows">
+        <a class="row" href="https://www.youtube.com/@BeagleBoyzEntertainment" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z"/></svg></span>
+          <span class="txt"><span class="name">YouTube</span><span class="sub">Beagle Boyz Entertainment — all 23 preview clips live</span></span>
+          <span class="go" aria-hidden="true">›</span>
+        </a>
+        <a class="row" href="https://robvillin.bandcamp.com" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true">BC</span>
+          <span class="txt"><span class="name">Bandcamp</span><span class="sub">THE LOST TAPES full album — $9, full cuts, yours to own</span></span>
+          <span class="go" aria-hidden="true">›</span>
+        </a>
+        <a class="row" href="https://soundcloud.com/unc-bobo" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true">SC</span>
+          <span class="txt"><span class="name">SoundCloud</span><span class="sub">soundcloud.com/unc-bobo</span></span>
+          <span class="go" aria-hidden="true">›</span>
+        </a>
+        <a class="row" href="https://audiomack.com/robvillin" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true">AM</span>
+          <span class="txt"><span class="name">Audiomack</span><span class="sub">audiomack.com/robvillin — all 23 previews</span></span>
+          <span class="go" aria-hidden="true">›</span>
+        </a>
+        <a class="row" href="https://www.instagram.com/rob.2.t.m.f.diddy.702" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.73 1.69 4.88 4.88.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.18-1.63 4.73-4.88 4.88-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.25-.15-4.73-1.7-4.88-4.88C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.96 3.9 2.42 7.15 2.27 8.42 2.21 8.8 2.2 12 2.2zm0 3.7a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2zm0 10.06a3.96 3.96 0 1 1 0-7.92 3.96 3.96 0 0 1 0 7.92zm6.34-11.73a1.43 1.43 0 1 0 0 2.86 1.43 1.43 0 0 0 0-2.86z"/></svg></span>
+          <span class="txt"><span class="name">Instagram</span><span class="sub">@rob.2.t.m.f.diddy.702</span></span>
+          <span class="go" aria-hidden="true">›</span>
+        </a>
+        <a class="row" href="https://www.facebook.com/rob.villin.9" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.52l.48-3h-3V8.6c0-.87.24-1.46 1.49-1.46H16.6V4.45c-.28-.04-1.23-.12-2.34-.12-2.32 0-3.9 1.41-3.9 4v2.17H7.5v3h2.86V21h3.14z"/></svg></span>
+          <span class="txt"><span class="name">Facebook</span><span class="sub">Rob Villin — facebook.com/rob.villin.9</span></span>
+          <span class="go" aria-hidden="true">›</span>
+        </a>
+      </div>
+
+      <!-- ================= THE BOARD ================= -->
+      <div class="sec-head">
+        <h2>The Board</h2><span class="rule"></span><span class="tag">Where Things Stand</span>
+      </div>
+      <div class="board">
+        <ul>
+          <li>
+            <span class="n" aria-hidden="true">1</span>
+            <span><strong>The $1 card run waits on one phone call.</strong> GotPrint order #31066472 — the payment was declined, so the 500 Vol. 1 cards aren't in production yet. <span class="dim">Fix: GotPrint Accounting, 877-922-7374, option 2, Mon–Fri 6 AM–5 PM PT.</span></span>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">2</span>
+            <span><strong>RouteNote holds the keys to Spotify.</strong> Vol. 1–6 are in review; once they clear, the Spotify artist page exists and the filled Symphonic label application can finally submit. <span class="dim">Label push so far: AWAL and Bodega Sync passed, EMPIRE never replied, SRR Capital still in review.</span></span>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">3</span>
+            <span><strong>The store shelf is built.</strong> 11 products in draft — apparel, Gold Set, bags &amp; packs, cassette USB, $1 card. <span class="dim">Next: paid plan, rename the store, product pictures, go live.</span></span>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">4</span>
+            <span><strong>The Villains shoe line is rolling.</strong> Numbers 1–4 are complete in all three colorways — black &amp; gold, white &amp; gold, red &amp; black. <span class="dim">Black &amp; gold is done for 6, 10 and 11; the rest of the numbers are still in the batch queue.</span></span>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">5</span>
+            <span><strong>The masked Beagle Boyz rule is locked in.</strong> Any cartoon puppy face in the art swaps to the Beagle Boyz with the mask — automatically, on everything old and new. <span class="dim">Your own photos and face art stay exactly as they are.</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ================= BOOKING ================= -->
+      <section id="booking" class="booking">
+        <div>
+          <h2>Bookings &amp; Business</h2>
+          <p>Shows, features, sync and label business — one inbox for all of it. The joint Rob Villin + Yo. Dot bill is out to eight venues across Las Vegas and Milwaukee right now.</p>
+        </div>
+        <a class="btn btn-gold" href="mailto:rbv702@gmail.com">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4L4.2 7h15.6L12 12.4z"/></svg>
+          rbv702@gmail.com
+        </a>
+      </section>
+
+      <footer>
+        <span class="fmark"><img src="assets/wordmark.png" alt="" loading="lazy" /></span>
+        Beagle Boyz Entertainment · Founded by Rob Villin · Las Vegas<br />
+        HQ page · <span id="yr">2026</span>
+      </footer>
+
+    </div>
+    <script>
+      document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+    <script>
+      /* Beagle Boyz HQ view counter — CounterAPI v2, workspace beagleboyz-losttapes.
+         Fires once per page load; reads happen only on the private admin page. */
+      (function () {
+        try {
+          fetch("https://api.counterapi.dev/v2/beagleboyz-losttapes/beagleboyz-hq-views/up", { method: "GET", keepalive: true }).catch(function () {});
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>
